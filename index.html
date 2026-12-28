@@ -82,7 +82,7 @@ body:not(.owner) #auth button:not(#eye){background:#fff;color:#2a37a8}body:not(.
 .lk,.lt,.ls{display:none}body:not(.owner) #auth .lk,body:not(.owner) #auth .lt,body:not(.owner) #auth .ls{display:block}
 .chr{display:flex;align-items:flex-end;gap:8px;height:150px;padding:6px 2px 0}.chr .bc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}.chr .bs{display:flex;align-items:flex-end;gap:3px;width:100%;flex:1;justify-content:center}.chr .b1,.chr .b2{width:42%;max-width:26px;border-radius:6px 6px 2px 2px;min-height:2px}.chr .b1{background:#3b4cca}.chr .b2{background:#f59e0b}.chr .bl{font-size:11px;margin-top:5px;opacity:.75}.chr .bv{font-size:10px;opacity:.8;margin-bottom:3px;white-space:nowrap}
 :root{--on:#fff;--g:linear-gradient(135deg,#0e1640,#3b4cca 70%,#6b5bff)}@media (prefers-color-scheme:dark){:root{--on:#0d0f1a}}
-#setBtn{padding:0;width:48px;min-height:48px;display:grid;place-items:center}#setBtn svg{width:25px;height:25px}#setBtn[aria-expanded=true]{background:var(--acc);color:var(--on)}#setBox{margin-top:6px}.klr{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.klr>div{flex:1;min-width:0}.klr b,.klr small{display:block}.klr small{color:var(--mute)}.klr button{width:auto;flex:none;padding:10px 16px}.klr button:disabled{opacity:.45}#pwBox{display:grid;gap:10px}#bioMsg:empty,#pwMsg:empty{display:none}.pw button,body:not(.owner) #auth .pw button{color:var(--ink)}
+#setBtn{padding:0;width:48px;min-height:48px;display:grid;place-items:center}#setBtn svg{width:25px;height:25px}#setBtn[aria-expanded=true]{background:var(--acc);color:var(--on)}#setBox{margin-top:6px}.klr{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.klr>div{flex:1;min-width:0}.klr b,.klr small{display:block}.klr small{color:var(--mute)}.klr button{width:auto;flex:none;padding:10px 16px}.klr button:disabled{opacity:.45}#pwBox{display:grid;gap:10px}#bioMsg:empty,#pwMsg:empty{display:none}#fgt{display:block;padding:12px;text-align:center;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px}.pw button,body:not(.owner) #auth .pw button{color:var(--ink)}
 #yuz{position:fixed;inset:0;z-index:98;background:var(--g);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center}#yuz .yr{position:relative;width:min(72vw,300px);aspect-ratio:1;margin-bottom:10px}#yuz video{position:absolute;inset:5%;width:90%;height:90%;object-fit:cover;border-radius:50%;transform:scaleX(-1);background:#0006}#yuz svg{position:absolute;inset:0}#yuz circle{fill:none;stroke:#ffffff38;stroke-width:3}#yuz .yp{stroke:#fff;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .3s}#yuz b{font-size:21px;font-weight:800;min-height:30px}#yuz p{margin:0;min-height:44px;opacity:.9;max-width:300px}#yuz button{width:auto;min-width:180px;background:#ffffff26;color:#fff}
 </style>
 </head>
@@ -105,7 +105,7 @@ body:not(.owner) #auth button:not(#eye){background:#fff;color:#2a37a8}body:not(.
   <img src="icon-192.png" alt="" class="lk"><h2 class="lt">Oylik hisob</h2><p class="ls" id="lsT">Shaxsiy hisobingizga kiring</p>
   <input id="login" placeholder="Login" required autocomplete="username">
   <div class="pw"><input id="pass" type="password" placeholder="Parol" required autocomplete="current-password"><button type="button" id="eye" aria-label="Parolni ko‘rsatish">👁</button></div>
-  <button id="authGo">Kirish</button><button type="button" class="s" id="regTg" style="margin-top:8px">Yangi hisob yaratish</button><p id="authErr" class="err" role="status"></p>
+  <button id="authGo">Kirish</button><a id="fgt" href="https://t.me/Daromadim11_bot" target="_blank" rel="noopener">Parolni unutdim</a><button type="button" class="s" id="regTg" style="margin-top:8px">Yangi hisob yaratish</button><p id="authErr" class="err" role="status"></p>
 </form>
 <div id="tabB" hidden>
 <input type="month" id="month">
@@ -358,6 +358,11 @@ async function signIn(go,lg,err){if(entering)return;entering=true;const er=$('au
 let OLD=null;
 try{const n=st0.get('saq_login');if(n)$('login').value=n;else{firebase.initializeApp(CONFIG);OLD=firebase.auth();const off=OLD.onAuthStateChanged(u=>{off();if(u&&u.email&&!$('login').value)$('login').value=u.email.split('@')[0]})}}catch(e){}
 function oldOut(){if(OLD&&!st0.get('qulf')&&!st0.get('qulfY'))OLD.signOut().catch(()=>{});OLD=null}
+// Parolni unutdim: login yozilgan tayyor xabar bilan Telegram ochiladi, yuborishni odamning o‘zi bosadi
+const TG='Daromadim11_bot';
+$('fgt').onclick=e=>{const lg=$('login').value.trim().toLowerCase(),t='Assalomu alaykum! “Oylik hisob” dasturida parolimni unutdim. Loginim: '+(/^[a-z0-9._]{3,20}$/.test(lg)?lg:'(loginimni yozaman)'),web='https://t.me/'+TG+'?text='+encodeURIComponent(t),W=window.Telegram&&Telegram.WebApp;
+  e.currentTarget.href=web;if(W&&W.initData&&W.openTelegramLink){e.preventDefault();W.openTelegramLink(web);return}
+  if(/Android/.test(navigator.userAgent)){e.preventDefault();location.href='intent://resolve?domain='+TG+'&text='+encodeURIComponent(t)+'#Intent;scheme=tg;S.browser_fallback_url='+encodeURIComponent(web)+';end'}};
 // ===== QULF: tugmalar =====
 function setShow(v){$('setBox').hidden=!v;$('setBtn').setAttribute('aria-expanded',v);if(!v){pwShow(false);$('bioMsg').textContent=''}}
 function pwShow(v){$('pwBox').hidden=!v;$('pwBtn').setAttribute('aria-expanded',v);$('pwMsg').textContent='';$('pwMsg').style.color='';if(!v)['pwOld','pwNew','pwNew2'].forEach(i=>{$(i).value='';$(i).type='password'})}
@@ -399,12 +404,12 @@ document.addEventListener('visibilitychange',()=>{
 addEventListener('pagehide',lockNow);
 bioUi();
 
-$('regTg').onclick=()=>{REG=!REG;$('authGo').textContent=REG?'Hisob yaratish':'Kirish';$('regTg').textContent=REG?'Hisobim bor, kirish':'Yangi hisob yaratish';$('lsT').textContent=REG?'Yangi hisob: login va parol o‘ylab toping':'Shaxsiy hisobingizga kiring';$('pass').autocomplete=REG?'new-password':'current-password';$('authErr').textContent=''};
+$('regTg').onclick=()=>{REG=!REG;$('fgt').hidden=REG;$('authGo').textContent=REG?'Hisob yaratish':'Kirish';$('regTg').textContent=REG?'Hisobim bor, kirish':'Yangi hisob yaratish';$('lsT').textContent=REG?'Yangi hisob: login va parol o‘ylab toping':'Shaxsiy hisobingizga kiring';$('pass').autocomplete=REG?'new-password':'current-password';$('authErr').textContent=''};
 $('auth').onsubmit=e=>{e.preventDefault();const lg=$('login').value.trim().toLowerCase(),em=lg+'@rasxod.uz',er=$('authErr');er.textContent='';
   if(REG){if(!/^[a-z0-9._]{3,20}$/.test(lg)){er.textContent='Login 3-20 ta harf yoki raqam bo‘lsin (lotin harflarida, probelsiz).';return}
     if($('pass').value.length<6){er.textContent='Parol kamida 6 belgi bo‘lsin.';return}
     signIn(()=>auth.createUserWithEmailAndPassword(em,$('pass').value),lg,x=>x&&x.code==='auth/email-already-in-use'?'Bu login band. Boshqasini tanlang.':'Hisob yaratib bo‘lmadi. Internetni tekshiring.');return}
-  signIn(()=>auth.signInWithEmailAndPassword(em,$('pass').value),lg,x=>/network/.test(String(x&&x.code))?'Internet yo‘q. Parol bilan kirish uchun internet kerak.':/too-many/.test(String(x&&x.code))?'Juda ko‘p urinish. Biroz kutib qayta urinib ko‘ring.':'Login yoki parol noto‘g‘ri. Parolni unutgan bo‘lsangiz, dastur egasiga ayting, yangisini qo‘yib beradi.');
+  signIn(()=>auth.signInWithEmailAndPassword(em,$('pass').value),lg,x=>/network/.test(String(x&&x.code))?'Internet yo‘q. Parol bilan kirish uchun internet kerak.':/too-many/.test(String(x&&x.code))?'Juda ko‘p urinish. Biroz kutib qayta urinib ko‘ring.':'Login yoki parol noto‘g‘ri. Esingizdan chiqqan bo‘lsa, “Parolni unutdim” ni bosing.');
 };
 
 
